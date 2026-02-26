@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Survival Arena</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Orbitron:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="theme-neon">
+    <!-- Suspense sound (add your own mp3 file in /assets if you want sound) -->
+    <audio id="suspenseSound" src="./assets/suspense.mp3" preload="auto"></audio>
+
+    <!-- Dramatic login screen -->
+    <div id="loginScreen" class="login-screen">
+      <div class="login-overlay"></div>
+      <div class="login-shapes">
+        <span class="shape shape-circle">○</span>
+        <span class="shape shape-triangle">△</span>
+        <span class="shape shape-square">⬜</span>
+      </div>
+
+      <div class="login-card">
+        <div class="login-header">
+          <span class="login-tag">Campus Survival</span>
+          <h1 class="login-title">Enter the Game</h1>
+        </div>
+
+        <p class="login-typewriter" id="typewriterText"></p>
+
+        <div class="login-player">
+          <span class="label">Assigned Player ID</span>
+          <div class="login-player-id" id="loginPlayerId">Player 067</div>
+        </div>
+
+        <div class="login-controls">
+          <button id="enterButton" class="btn primary btn-enter">
+            <span>ENTER THE GAME</span>
+          </button>
+          <div class="login-toggles">
+            <button id="soundToggle" class="pill-toggle pill-toggle--on">
+              Sound: ON
+            </button>
+          </div>
+        </div>
+
+        <p class="login-note">
+          Survival is a simulation created for the WebSprint front-end challenge. No real harm, only
+          high stakes UI.
+        </p>
+      </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="app app--hidden">
+      <header class="top-nav">
+        <div class="logo">
+          <span class="logo-mark">△</span>
+          <span class="logo-text">Campus Survival Arena</span>
+        </div>
+        <div class="nav-right">
+          <div class="nav-pill">
+            <span class="dot-live"></span>
+            <span>Live Simulation</span>
+          </div>
+          <button id="themeToggle" class="pill-toggle">
+            Neon Mode
+          </button>
+          <button id="soundToggleHeader" class="pill-toggle pill-toggle--on">
+            Sound: ON
+          </button>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <!-- Prize pool strip -->
+        <section class="prize-strip">
+          <div class="prize-label">Total Prize Pool</div>
+          <div class="prize-value">
+            <span class="prize-symbol">₹</span>
+            <span id="prizeAmount" class="prize-amount">1,20,00,000</span>
+          </div>
+          <p class="prize-caption">
+            Every eliminated player increases the prize. Survive all rounds to claim it.
+          </p>
+        </section>
+
+        <!-- Three-column layout -->
+        <section class="dashboard-grid">
+          <!-- Left sidebar -->
+          <aside class="panel panel-left">
+            <div class="player-card">
+              <div class="player-header">
+                <span class="label">Player ID</span>
+                <div class="player-id" id="sidebarPlayerId">Player 067</div>
+              </div>
+
+              <div class="player-status-row">
+                <div>
+                  <span class="label">Status</span>
+                  <div id="playerStatus" class="badge badge--alive">🟢 Alive</div>
+                </div>
+                <div>
+                  <span class="label">Rank</span>
+                  <div id="playerRank" class="value-number"># 27</div>
+                </div>
+              </div>
+
+              <div class="player-points">
+                <span class="label">Total Points</span>
+                <div class="points-row">
+                  <span class="value-number" id="pointsCounter">0</span>
+                  <span class="label-soft">pts</span>
+                </div>
+                <div class="points-bar">
+                  <div id="pointsProgress" class="points-bar-fill"></div>
+                </div>
+              </div>
+
+              <div class="player-meta">
+                <div>
+                  <span class="label-soft">Campus</span>
+                  <span class="value-xs">RIT WebSprint</span>
+                </div>
+                <div>
+                  <span class="label-soft">Mode</span>
+                  <span class="value-xs">Solo Survivor</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounds-overview">
+              <h2 class="panel-title">Campus Rounds</h2>
+              <ul id="roundList" class="round-list">
+                <!-- Populated via JS -->
+              </ul>
+            </div>
+          </aside>
+
+          <!-- Center panel -->
+          <section class="panel panel-center">
+            <div class="current-round card">
+              <header class="current-round-header">
+                <div>
+                  <p class="eyebrow">Current Round</p>
+                  <h2 id="currentRoundTitle">DS Round</h2>
+                  <p id="currentRoundType" class="current-round-type">
+                    Data Structures Quiz • Unlocks Automata Round
+                  </p>
+                </div>
+                <div class="current-round-chip">
+                  <span class="label-soft">Status</span>
+                  <span id="currentRoundStatus" class="badge badge--active">In Lobby</span>
+                </div>
+              </header>
+
+              <div class="timer-row">
+                <div class="timer-main">
+                  <span class="label-soft">Time remaining</span>
+                  <div id="timerDisplay" class="timer-display">00:45</div>
+                </div>
+                <div class="timer-meta">
+                  <div>
+                    <span class="label-soft">Difficulty</span>
+                    <span id="currentRoundDifficulty" class="badge badge--difficulty">Medium</span>
+                  </div>
+                  <div>
+                    <span class="label-soft">Reward</span>
+                    <span id="currentRoundReward" class="value-xs">+1500 pts</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="timer-progress">
+                <div id="timerProgress" class="timer-progress-fill"></div>
+              </div>
+
+              <div class="current-round-actions">
+                <button id="startRoundButton" class="btn primary">
+                  Start Round
+                </button>
+                <button id="skipPreviewButton" class="btn ghost">
+                  Preview Next Round
+                </button>
+              </div>
+
+              <div class="round-hints">
+                <p id="roundHint" class="round-hint-text">
+                  Answer as many DS questions as you can before the timer runs out. Incorrect answers cost
+                  time, not points.
+                </p>
+              </div>
+            </div>
+
+            <div class="activity-card card">
+              <header class="activity-header">
+                <h2 class="panel-title">Activity Feed</h2>
+                <span class="label-soft">Live arena events</span>
+              </header>
+              <ul id="activityFeed" class="activity-list">
+                <!-- Dynamic feed -->
+              </ul>
+            </div>
+          </section>
+
+          <!-- Right panel -->
+          <aside class="panel panel-right">
+            <section class="leaderboard-panel card">
+              <header class="leaderboard-panel-header">
+                <div>
+                  <p class="eyebrow">Leaderboard</p>
+                  <h2 class="panel-title">Top Survivors</h2>
+                </div>
+                <div class="leaderboard-controls">
+                  <button class="pill-toggle pill-toggle--active" data-filter="all">
+                    All modes
+                  </button>
+                  <button class="pill-toggle" data-filter="normal">Normal</button>
+                  <button class="pill-toggle" data-filter="hard">Hard</button>
+                  <button class="pill-toggle" data-filter="extreme">Extreme</button>
+                </div>
+              </header>
+
+              <div class="leaderboard-card-inner">
+                <header class="leaderboard-header-row">
+                  <span>#</span>
+                  <span>Alias</span>
+                  <span>Mode</span>
+                  <span>Score</span>
+                  <span>Streak</span>
+                </header>
+                <ul id="leaderboardList" class="leaderboard-list"></ul>
+              </div>
+            </section>
+
+            <section class="card mvp-card">
+              <h2 class="panel-title">Current MVP</h2>
+              <div id="mvpHighlight" class="mvp-body"></div>
+              <p class="mvp-note">
+                Clear all rounds without elimination to trigger the confetti protocol.
+              </p>
+            </section>
+          </aside>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>© <span id="year"></span> Campus Survival Arena • WebSprint Edition.</p>
+        <p class="footer-meta">A fictional campus survival experience built for front-end evaluation.</p>
+      </footer>
+
+      <!-- Confetti container -->
+      <div id="confettiLayer" class="confetti-layer"></div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
